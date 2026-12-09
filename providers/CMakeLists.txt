@@ -30,8 +30,8 @@ set(ROBOTWEAX_SRT_CRYPTO_BACKEND openssl CACHE STRING "" FORCE)
 set(robotweax_revision fd9dac31675b12022579d28a748abb0839004cde)
 set(haivision_revision 899348d8318eb9a3c5a5b6ec43c4a1114288773a)
 FetchContent_Declare(robotweax
-  URL https://codeload.github.com/Robotweax/srt/tar.gz/${robotweax_revision}
-  URL_HASH SHA256=ada688772f19d541386c1ac80145603a05723708c90bbf8520fb5cc83028349c)
+  URL https://codeload.github.com/Robotweax/transport/tar.gz/${robotweax_revision}
+  URL_HASH SHA256=77510aa5477907010db08ad643ee603eac96cafa751d48217c9eccf2c5b15e21)
 FetchContent_Declare(haivision
   URL https://codeload.github.com/Haivision/srt/tar.gz/${haivision_revision}
   URL_HASH SHA256=82050d96a1a55d54b423fed4ad80ddb6f30b31bf33e317ffd6726c91ee9a6170)
