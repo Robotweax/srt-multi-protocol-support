@@ -1,9 +1,11 @@
-# SRT multi protocol support
+# Runtime selection of SRT implementations
 
 A C++20 host for selecting independently isolated SRT implementations at runtime.
-The providers are Robotweax SRT 0.3.5 and Haivision SRT 1.5.7.
+The providers are Robotweax Transport 0.3.5 and Haivision SRT 1.5.7.
 Each provider statically contains its vendor library and exposes a versioned
 C function table behind a C++20 transport facade. The interfaces remain unreleased.
+
+Haivision created and open-sourced Secure Reliable Transport (SRT) and continues to maintain the protocol.
 
 ## Current development milestone
 
@@ -28,7 +30,7 @@ direct-versus-module-versus-facade benchmark checks throughput and process CPU p
 byte against each provider's own native baseline.
 
 The latest [macOS Release results](docs/validation/2026-11-20-macos-release/README.md)
-cover the same eight combinations at source `b8a7f20` with Robotweax SRT 0.3.4 on
+cover the same eight combinations at source `b8a7f20` with Robotweax Transport 0.3.4 on
 one shared ARM64 desktop host. All eight captures completed, including both
 encrypted File cases: of 32 comparisons, 20 pass, 12 are inconclusive and none
 is a confirmed regression, from 384 retained samples. Qualification remains
@@ -47,7 +49,7 @@ unmodified 0.3.4.
 
 A [follow-up on the inconclusive Robotweax File comparisons](docs/validation/2026-11-22-file-variance.md)
 with 32 pairs found no shortfall of the abstraction (0.993 and 0.998 of native).
-The variation is in Robotweax SRT's File congestion control on that host and
+The variation is in Robotweax Transport's File congestion control on that host and
 also affects the native baseline, so those comparisons stay unqualified there.
 
 The earlier [Linux Release results](docs/validation/2026-11-17-linux-release/README.md)
@@ -164,3 +166,5 @@ meet the no-extra-payload-copy/no-thread-hop contract and measured throughput ga
 
 Keep the working ABI unreleased until these checks establish that its dispatch,
 lifetime and polling choices meet the performance requirement.
+
+SRT is a registered trademark of Haivision Systems Inc. [SRT Alliance trademark terms](https://srtalliance.org/membership-terms/).
